@@ -1,0 +1,12 @@
+import pdfplumber 
+
+from fastapi import UploadFile 
+
+async def extract_pdf(file: UploadFile) -> str: 
+    text = "" 
+
+    with pdfplumber.open(file.file) as pdf: 
+        for page in pdf.pages: 
+            text += page.extract_text() or "" 
+            
+    return text 
